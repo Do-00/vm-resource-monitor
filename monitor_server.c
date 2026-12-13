@@ -224,7 +224,9 @@ static void handle_line(Conn *c, char *line)
 
     if (c->vm != vi) {            /* 이 연결이 처음 보고하는 VM */
         if (c->vm >= 0) g_vms[c->vm].conns--;
-        /* 다른 IP 에서 같은 이름이 동시에 보고하면 VM 복제 등으로 호스트명이 겹친 것 */
+        /* 다른 IP 에서 같은 이름이 동시에 보고하면 VM 복제로 호스트명이 겹쳤거나 누군가 사칭한 것.
+         * 경고만 남기고 메시지는 그대로 반영한다 (막으려면 인증이 필요).
+         * 아래 IP 기록도 이 '처음 보고' 때만 하므로, 사칭 연결이 끊긴 뒤에도 IP 칸이 그 주소로 남는다 */
         if (v->conns > 0 && strcmp(v->ip, c->ip) != 0)
             log_event("[WARN] VM 식별자 중복 의심: '%s' 를 %s 와 %s 가 동시에 사용", m.vm, v->ip, c->ip);
         c->vm = vi;
