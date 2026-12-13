@@ -1,0 +1,6 @@
+# 빌드 결과물
+vm_monitor
+monitor_server
+
+# 서버 실행 결과 (실험 데이터)
+data/
